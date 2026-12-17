@@ -1,0 +1,219 @@
+/* =========================================================
+   Rutes Verdes — Full d'estils
+   Alumne/a: Kiryl Meshcharakou
+
+   Reprodueix el disseny de la carpeta "referencia" només amb CSS.
+   La captura "cotes" indica les mides de cada caixa.
+   No modifiquis l'estructura de index.html.
+   ========================================================= */
+
+/* ---------- Colors ---------- */
+:root {
+  --verd: #2f6b47;
+  --gris: #333333;
+  --fons: #f2f2f2;
+  --blanc: #ffffff;
+  --vores: #cccccc;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--gris);
+  background-color: var(--fons);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Capçalera i menú (Flexbox) ---------- */
+.capcalera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  height: 80px;
+  padding: 0 40px;
+  background-color: var(--blanc);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--verd);
+}
+
+.menu {
+  display: flex;
+  gap: 20px;
+}
+
+.menu a {
+  padding: 10px 20px;
+  border-radius: 5px;
+  color: var(--gris);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  color: var(--blanc);
+  background-color: var(--verd);
+}
+
+/* ---------- Banner ---------- */
+.banner {
+  padding: 60px 20px;
+  color: var(--blanc);
+  text-align: center;
+  background-color: var(--verd);
+}
+
+.banner h1 {
+  margin-bottom: 10px;
+  font-size: 40px;
+}
+
+.banner p {
+  font-size: 20px;
+}
+
+/* ---------- Contingut ---------- */
+.contingut {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.contingut h2 {
+  margin-bottom: 30px;
+  font-size: 30px;
+  text-align: center;
+}
+
+/* ---------- Targetes (Grid) ---------- */
+.targetes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.targeta {
+  padding: 20px;
+  border: 1px solid var(--vores);
+  border-radius: 10px;
+  background-color: var(--blanc);
+  transition: border-color 0.2s;
+}
+
+.targeta:hover {
+  border-color: var(--verd);
+}
+
+.targeta img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.targeta h3 {
+  margin: 15px 0 10px;
+  font-size: 22px;
+  color: var(--verd);
+}
+
+/* ---------- Peu (Flexbox) ---------- */
+.peu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 40px;
+  color: var(--blanc);
+  background-color: var(--gris);
+}
+
+/* ---------- Tauleta: 2 columnes ---------- */
+@media (max-width: 900px) {
+  .targetes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* La tercera targeta queda centrada, amb la mateixa amplada */
+  .targeta:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 15px);
+  }
+}
+
+/* ---------- Mòbil: 1 columna ---------- */
+@media (max-width: 600px) {
+  .capcalera {
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    height: auto;
+    padding: 15px 10px;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .menu a {
+    padding: 10px 15px;
+  }
+
+  .banner {
+    padding: 40px 20px;
+  }
+
+  .banner h1 {
+    font-size: 30px;
+  }
+
+  .banner p {
+    font-size: 18px;
+  }
+
+  .contingut h2 {
+    font-size: 26px;
+  }
+
+  .targetes {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .targeta:last-child {
+    width: 100%;
+  }
+
+  .peu {
+    flex-direction: column;
+    padding: 20px;
+  }
+}
